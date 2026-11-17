@@ -1,0 +1,21 @@
+{
+  "meta.title": "Image",
+  "meta.description": "Image with placeholder and error fallback, fit modes, native lazy loading and a preview event (no built-in viewer).",
+  "props.src": "Image source.",
+  "props.alt": "Alternative text; empty means decorative.",
+  "props.fit": "Fit mode.",
+  "props.lazy": "Whether to use native lazy loading.",
+  "props.placeholder": "Placeholder image source.",
+  "props.error": "Fallback image source on error.",
+  "props.preview": "Whether the image is clickable for preview; only emits an event.",
+  "props.width": "Width.",
+  "props.height": "Height.",
+  "events.load": "Emitted when the image loads.",
+  "events.error": "Emitted when the image fails.",
+  "events.preview": "Emitted when preview is requested.",
+  "slots.placeholder": "Custom placeholder.",
+  "slots.error": "Custom error content.",
+  "examples.BasicDemo": "Fit modes and lazy loading",
+  "examples.ErrorDemo": "Placeholder and error fallback",
+  "examples.PreviewDemo": "Preview event"
+}

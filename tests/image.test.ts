@@ -1,0 +1,69 @@
+import { mount } from '@vue/test-utils';
+import { describe, expect, it } from 'vitest';
+
+import UImage from '../src/UImage.vue';
+
+const source =
+  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10'%3E%3Crect width='10' height='10' fill='%234F7CFF'/%3E%3C/svg%3E";
+
+describe('UImage', () => {
+  it('渲染图片与替代文本', () => {
+    const wrapper = mount(UImage, { props: { src: source, alt: '封面' } });
+    const image = wrapper.find('img');
+    expect(image.attributes('src')).toBe(source);
+    expect(image.attributes('alt')).toBe('封面');
+    expect(wrapper.find('.u-image').classes()).toContain('u-image--fit-cover');
+  });
+
+  it('按 fit 与尺寸渲染', () => {
+    const wrapper = mount(UImage, {
+      props: { src: source, fit: 'contain', width: 120, height: 80 },
+    });
+    expect(wrapper.find('.u-image').classes()).toContain('u-image--fit-contain');
+    expect(wrapper.find('.u-image').attributes('style')).toContain('width: 120px');
+    expect(wrapper.find('.u-image').attributes('style')).toContain('height: 80px');
+  });
+
+  it('懒加载写入 loading 属性', () => {
+    const wrapper = mount(UImage, { props: { src: source, lazy: true } });
+    expect(wrapper.find('img').attributes('loading')).toBe('lazy');
+  });
+
+  it('加载完成后移除占位并发出事件', async () => {
+    const wrapper = mount(UImage, { props: { src: source } });
+    expect(wrapper.find('.u-image__placeholder').exists()).toBe(true);
+    await wrapper.find('img').trigger('load');
+    expect(wrapper.find('.u-image__placeholder').exists()).toBe(false);
+    expect(wrapper.emitted('load')).toHaveLength(1);
+  });
+
+  it('加载失败时展示回退并发出事件', async () => {
+    const wrapper = mount(UImage, { props: { src: '/missing.png', alt: '失败封面' } });
+    await wrapper.find('img').trigger('error');
+    expect(wrapper.find('.u-image__error').text()).toBe('失败封面');
+    expect(wrapper.find('img').classes()).toContain('is-hidden');
+    expect(wrapper.emitted('error')).toHaveLength(1);
+  });
+
+  it('错误插槽优先于替代文本', async () => {
+    const wrapper = mount(UImage, {
+      props: { src: '/missing.png', alt: '失败封面' },
+      slots: { error: () => '不可用' },
+    });
+    await wrapper.find('img').trigger('error');
+    expect(wrapper.find('.u-image__error').text()).toBe('不可用');
+  });
+
+  it('可预览时点击发出 preview', async () => {
+    const wrapper = mount(UImage, { props: { src: source, alt: '封面', preview: true } });
+    const button = wrapper.find('.u-image__preview');
+    expect(button.attributes('aria-label')).toBe('封面');
+    await button.trigger('click');
+    expect(wrapper.emitted('preview')).toHaveLength(1);
+  });
+
+  it('无替代文本时视为装饰图', () => {
+    const wrapper = mount(UImage, { props: { src: source } });
+    expect(wrapper.find('img').attributes('aria-hidden')).toBe('true');
+  });
+});
