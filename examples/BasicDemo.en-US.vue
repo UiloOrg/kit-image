@@ -7,8 +7,14 @@ const source =
 
 <template>
   <div class="demo-images">
-    <UImage :src="source" alt="Blue cover" fit="cover" :width="200" :height="120" lazy />
-    <UImage :src="source" alt="Blue cover" fit="contain" :width="200" :height="120" />
+    <section class="demo-item">
+      <h3 class="demo-item__title">Basic image</h3>
+      <UImage :src="source" alt="Blue cover" fit="cover" :width="200" :height="120" lazy />
+    </section>
+    <section class="demo-item">
+      <h3 class="demo-item__title">Empty fallback</h3>
+      <UImage :src="source" alt="Blue cover" fit="contain" :width="200" :height="120" />
+    </section>
   </div>
 </template>
 
@@ -16,5 +22,20 @@ const source =
 .demo-images {
   display: flex;
   gap: var(--uilo-space-3);
+}
+
+.demo-item {
+  display: grid;
+  justify-items: start;
+  flex: 1 1 100%;
+  gap: var(--uilo-space-2);
+  min-width: 0;
+}
+
+.demo-item__title {
+  margin: 0;
+  color: var(--uilo-color-text-secondary);
+  font-size: var(--uilo-font-size-13);
+  font-weight: var(--uilo-font-weight-medium);
 }
 </style>

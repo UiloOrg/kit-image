@@ -17,5 +17,5 @@
   "slots.error": "Custom error content.",
   "examples.BasicDemo": "Fit modes and lazy loading",
   "examples.ErrorDemo": "Placeholder and error fallback",
-  "examples.PreviewDemo": "Preview event"
+  "examples.PreviewDemo": "Image preview"
 }

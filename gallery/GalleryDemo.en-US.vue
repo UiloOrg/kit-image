@@ -1,24 +1,93 @@
 <script setup lang="ts">
 import { UImage } from '@uilo/kit-image';
 
-const source =
-  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='160'%3E%3Crect width='240' height='160' fill='%231F2937'/%3E%3Ctext x='120' y='86' fill='%23ffffff' font-size='20' text-anchor='middle'%3EKit%3C/text%3E%3C/svg%3E";
+const src =
+  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='180'%3E%3Crect width='320' height='180' fill='%23EEF0FF'/%3E%3Ccircle cx='250' cy='50' r='26' fill='%235E6AD2'/%3E%3C/svg%3E";
 </script>
 
 <template>
-  <div class="demo-gallery">
-    <UImage :src="source" alt="Kit cover" :width="180" :height="110" fit="cover" />
-    <UImage :src="source" alt="Kit cover" :width="180" :height="110" fit="contain" />
-    <UImage src="/missing.png" alt="Broken cover" :width="180" :height="110">
-      <template #error>Unavailable</template>
-    </UImage>
+  <div class="gallery-demo">
+    <div class="wide"><UImage :src="src" alt="Sample image" /></div>
   </div>
 </template>
 
 <style scoped>
-.demo-gallery {
+.gallery-demo {
+  box-sizing: border-box;
   display: flex;
   flex-wrap: wrap;
-  gap: var(--uilo-space-3);
+  align-items: center;
+  justify-content: center;
+  gap: var(--uilo-space-2);
+  width: 180px;
+  padding: var(--uilo-space-3);
+  border-radius: var(--uilo-radius-lg);
+  background: var(--uilo-color-bg-surface);
+  box-shadow: var(--uilo-shadow-sm);
+}
+
+.gallery-demo > * {
+  flex-shrink: 0;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--uilo-space-2);
+}
+
+.block {
+  position: relative;
+  width: 100%;
+  height: 64px;
+}
+
+.media {
+  width: 100%;
+}
+
+.bar {
+  padding: var(--uilo-space-1) var(--uilo-space-2);
+  border-radius: var(--uilo-radius-sm);
+  background: var(--uilo-color-bg-subtle);
+  color: var(--uilo-color-text-secondary);
+  font-size: var(--uilo-font-size-12);
+}
+
+.cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 28px;
+  border-radius: var(--uilo-radius-sm);
+  background: var(--uilo-color-brand-100);
+  color: var(--uilo-color-brand-700);
+  font-size: var(--uilo-font-size-12);
+}
+
+.wide {
+  width: 100%;
+}
+
+.caption {
+  color: var(--uilo-color-text-secondary);
+  font-size: var(--uilo-font-size-12);
+}
+
+.block__lines {
+  display: flex;
+  flex-direction: column;
+  gap: var(--uilo-space-1);
+  padding: var(--uilo-space-2);
+}
+
+.block__lines i {
+  height: var(--uilo-space-1);
+  border-radius: var(--uilo-radius-full);
+  background: var(--uilo-color-border-subtle);
+}
+
+.block__lines i:last-child {
+  width: 60%;
 }
 </style>
