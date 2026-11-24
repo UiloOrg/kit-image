@@ -1,22 +1,19 @@
 # UImage 图片
 
-> 自动生成，请修改 `src/*.types.ts` 的 TSDoc 或 `src/meta.ts` 后运行 `pnpm docs:gen`。
+简体中文 | [English](https://github.com/UiloOrg/kit-image/blob/main/README.en.md)
+
+> 自动生成，请修改 `src/*.types.ts`（或组件 `<script>` 块）的 TSDoc 或 `src/meta.ts` 后运行 `pnpm docs:gen`。
 
 带占位与失败回退的图片组件，支持填充方式、原生懒加载与点击预览事件（不内置查看器）。
 
 - 分类：数据展示
 - 起始版本：0.1.0
+- 仓库：[UiloOrg/kit-image](https://github.com/UiloOrg/kit-image)
 
 ## 安装
 
 ```bash
 pnpm add @uilo/kit-image
-```
-
-按需引入样式：
-
-```ts
-import '@uilo/kit-image/style.css';
 ```
 
 ## 使用
@@ -31,8 +28,14 @@ const source =
 
 <template>
   <div class="demo-images">
-    <UImage :src="source" alt="蓝色封面" fit="cover" :width="200" :height="120" lazy />
-    <UImage :src="source" alt="蓝色封面" fit="contain" :width="200" :height="120" />
+    <section class="demo-item">
+      <h3 class="demo-item__title">基础图片</h3>
+      <UImage :src="source" alt="蓝色封面" fit="cover" :width="200" :height="120" lazy />
+    </section>
+    <section class="demo-item">
+      <h3 class="demo-item__title">空值占位</h3>
+      <UImage :src="source" alt="蓝色封面" fit="contain" :width="200" :height="120" />
+    </section>
   </div>
 </template>
 
@@ -41,24 +44,45 @@ const source =
   display: flex;
   gap: var(--uilo-space-3);
 }
+
+.demo-item {
+  display: grid;
+  justify-items: start;
+  flex: 1 1 100%;
+  gap: var(--uilo-space-2);
+  min-width: 0;
+}
+
+.demo-item__title {
+  margin: 0;
+  color: var(--uilo-color-text-secondary);
+  font-size: var(--uilo-font-size-13);
+  font-weight: var(--uilo-font-weight-medium);
+}
 </style>
 ```
+
+## 示例
+
+- `BasicDemo.vue`：基础用法
+- `ErrorDemo.vue`：错误状态
+- `PreviewDemo.vue`：图片预览
 
 ## API
 
 ### 属性
 
-| 属性           | 类型       | 默认值    | 说明                                           |
-| -------------- | ---------- | --------- | ---------------------------------------------- |
-| `src`          | `string`   | `—`       | 图片地址。                                     |
-| `alt?`         | `string`   | `—`       | 替代文本；为空时视为装饰图。                   |
-| `fit?`         | `ImageFit` | `'cover'` | 填充方式。                                     |
-| `lazy?`        | `boolean`  | `false`   | 是否使用原生懒加载。                           |
-| `placeholder?` | `string`   | `—`       | 占位图地址。                                   |
-| `error?`       | `string`   | `—`       | 加载失败时展示的图片地址。                     |
-| `preview?`     | `boolean`  | `false`   | 是否可点击预览；点击只发出事件，不内置查看器。 |
-| `width?`       | `number    | string`   | `—`                                            | 宽度。 |
-| `height?`      | `number    | string`   | `—`                                            | 高度。 |
+| 属性           | 类型               | 默认值    | 说明                                           |
+| -------------- | ------------------ | --------- | ---------------------------------------------- |
+| `src`          | `string`           | `—`       | 图片地址。                                     |
+| `alt?`         | `string`           | `—`       | 替代文本；为空时视为装饰图。                   |
+| `fit?`         | `ImageFit`         | `'cover'` | 填充方式。                                     |
+| `lazy?`        | `boolean`          | `false`   | 是否使用原生懒加载。                           |
+| `placeholder?` | `string`           | `—`       | 占位图地址。                                   |
+| `error?`       | `string`           | `—`       | 加载失败时展示的图片地址。                     |
+| `preview?`     | `boolean`          | `false`   | 是否可点击预览；点击只发出事件，不内置查看器。 |
+| `width?`       | `number \| string` | `—`       | 宽度。                                         |
+| `height?`      | `number \| string` | `—`       | 高度。                                         |
 
 ### 事件
 
@@ -70,13 +94,17 @@ const source =
 
 ### 插槽
 
-| 插槽          | 说明             |
-| ------------- | ---------------- |
-| `placeholder` | 自定义占位内容。 |
-| `error`       | 自定义失败内容。 |
+| 插槽          | 参数 | 说明             |
+| ------------- | ---- | ---------------- |
+| `placeholder` | —    | 自定义占位内容。 |
+| `error`       | —    | 自定义失败内容。 |
 
-## 示例
+### 类型定义
 
-- `BasicDemo.vue`：基础用法
-- `ErrorDemo.vue`：ErrorDemo
-- `PreviewDemo.vue`：PreviewDemo
+#### `ImageFit`
+
+图片填充方式。
+
+```ts
+'cover' | 'contain' | 'fill' | 'none';
+```

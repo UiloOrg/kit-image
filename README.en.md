@@ -1,22 +1,19 @@
 # UImage Image
 
-> Auto-generated. Edit TSDoc in `src/*.types.ts` or `src/meta.ts`, then run `pnpm docs:gen`.
+[简体中文](https://github.com/UiloOrg/kit-image/blob/main/README.md) | English
+
+> Auto-generated. Edit TSDoc in `src/*.types.ts` (or the component `<script>` block) or `src/meta.ts`, then run `pnpm docs:gen`.
 
 Image with placeholder and error fallback, fit modes, native lazy loading and a preview event (no built-in viewer).
 
 - Category：Data Display
 - Since：0.1.0
+- Repository：[UiloOrg/kit-image](https://github.com/UiloOrg/kit-image)
 
 ## Install
 
 ```bash
 pnpm add @uilo/kit-image
-```
-
-Import styles：
-
-```ts
-import '@uilo/kit-image/style.css';
 ```
 
 ## Usage
@@ -31,8 +28,14 @@ const source =
 
 <template>
   <div class="demo-images">
-    <UImage :src="source" alt="Blue cover" fit="cover" :width="200" :height="120" lazy />
-    <UImage :src="source" alt="Blue cover" fit="contain" :width="200" :height="120" />
+    <section class="demo-item">
+      <h3 class="demo-item__title">Basic image</h3>
+      <UImage :src="source" alt="Blue cover" fit="cover" :width="200" :height="120" lazy />
+    </section>
+    <section class="demo-item">
+      <h3 class="demo-item__title">Empty fallback</h3>
+      <UImage :src="source" alt="Blue cover" fit="contain" :width="200" :height="120" />
+    </section>
   </div>
 </template>
 
@@ -41,24 +44,45 @@ const source =
   display: flex;
   gap: var(--uilo-space-3);
 }
+
+.demo-item {
+  display: grid;
+  justify-items: start;
+  flex: 1 1 100%;
+  gap: var(--uilo-space-2);
+  min-width: 0;
+}
+
+.demo-item__title {
+  margin: 0;
+  color: var(--uilo-color-text-secondary);
+  font-size: var(--uilo-font-size-13);
+  font-weight: var(--uilo-font-weight-medium);
+}
 </style>
 ```
+
+## Examples
+
+- `BasicDemo.en-US.vue`: Fit modes and lazy loading
+- `ErrorDemo.en-US.vue`: Placeholder and error fallback
+- `PreviewDemo.en-US.vue`: Image preview
 
 ## API
 
 ### Props
 
-| Prop           | Type       | Default   | Description                                                      |
-| -------------- | ---------- | --------- | ---------------------------------------------------------------- |
-| `src`          | `string`   | `—`       | Image source.                                                    |
-| `alt?`         | `string`   | `—`       | Alternative text; empty means decorative.                        |
-| `fit?`         | `ImageFit` | `'cover'` | Fit mode.                                                        |
-| `lazy?`        | `boolean`  | `false`   | Whether to use native lazy loading.                              |
-| `placeholder?` | `string`   | `—`       | Placeholder image source.                                        |
-| `error?`       | `string`   | `—`       | Fallback image source on error.                                  |
-| `preview?`     | `boolean`  | `false`   | Whether the image is clickable for preview; only emits an event. |
-| `width?`       | `number    | string`   | `—`                                                              | Width.  |
-| `height?`      | `number    | string`   | `—`                                                              | Height. |
+| Prop           | Type               | Default   | Description                                                      |
+| -------------- | ------------------ | --------- | ---------------------------------------------------------------- |
+| `src`          | `string`           | `—`       | Image source.                                                    |
+| `alt?`         | `string`           | `—`       | Alternative text; empty means decorative.                        |
+| `fit?`         | `ImageFit`         | `'cover'` | Fit mode.                                                        |
+| `lazy?`        | `boolean`          | `false`   | Whether to use native lazy loading.                              |
+| `placeholder?` | `string`           | `—`       | Placeholder image source.                                        |
+| `error?`       | `string`           | `—`       | Fallback image source on error.                                  |
+| `preview?`     | `boolean`          | `false`   | Whether the image is clickable for preview; only emits an event. |
+| `width?`       | `number \| string` | `—`       | Width.                                                           |
+| `height?`      | `number \| string` | `—`       | Height.                                                          |
 
 ### Events
 
@@ -70,13 +94,17 @@ const source =
 
 ### Slots
 
-| Slot          | Description           |
-| ------------- | --------------------- |
-| `placeholder` | Custom placeholder.   |
-| `error`       | Custom error content. |
+| Slot          | Payload | Description           |
+| ------------- | ------- | --------------------- |
+| `placeholder` | —       | Custom placeholder.   |
+| `error`       | —       | Custom error content. |
 
-## Examples
+### Type definitions
 
-- `BasicDemo.en-US.vue`: Fit modes and lazy loading
-- `ErrorDemo.en-US.vue`: Placeholder and error fallback
-- `PreviewDemo.en-US.vue`: Preview event
+#### `ImageFit`
+
+Image fit mode.
+
+```ts
+'cover' | 'contain' | 'fill' | 'none';
+```
