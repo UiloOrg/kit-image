@@ -4,4 +4,4 @@ export type {
   ImageFit,
   Props as ImageProps,
   Slots as ImageSlots,
-} from './image.types';
+} from './UImage.vue';

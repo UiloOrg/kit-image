@@ -2,7 +2,7 @@
 
 [English](https://github.com/UiloOrg/kit-image/blob/main/README.md) | 简体中文
 
-> 自动生成，请修改 `src/*.types.ts`（或组件 `<script>` 块）的 TSDoc 或 `src/meta.ts` 后运行 `pnpm docs:gen`。
+> 自动生成，请修改组件 `<script>` 块的 TSDoc、`src/i18n/*.json` 文案或 `package.json` 的 `uilo` 后运行 `pnpm docs:gen`。
 
 带占位与失败回退的图片组件，支持填充方式、原生懒加载与点击预览事件（不内置查看器）。
 
