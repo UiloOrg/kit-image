@@ -1,22 +1,22 @@
-# UImage 图片
+# UImage Image
 
-简体中文 | [English](https://github.com/UiloOrg/kit-image/blob/main/README.en.md)
+English | [简体中文](https://github.com/UiloOrg/kit-image/blob/main/README.zh-CN.md)
 
-> 自动生成，请修改 `src/*.types.ts`（或组件 `<script>` 块）的 TSDoc 或 `src/meta.ts` 后运行 `pnpm docs:gen`。
+> Auto-generated. Edit TSDoc in `src/*.types.ts` (or the component `<script>` block) or `src/meta.ts`, then run `pnpm docs:gen`.
 
-带占位与失败回退的图片组件，支持填充方式、原生懒加载与点击预览事件（不内置查看器）。
+Image with placeholder and error fallback, fit modes, native lazy loading and a preview event (no built-in viewer).
 
-- 分类：数据展示
-- 起始版本：0.1.0
-- 仓库：[UiloOrg/kit-image](https://github.com/UiloOrg/kit-image)
+- Category：Data Display
+- Since：0.1.0
+- Repository：[UiloOrg/kit-image](https://github.com/UiloOrg/kit-image)
 
-## 安装
+## Install
 
 ```bash
 pnpm add @uilo/kit-image
 ```
 
-## 使用
+## Usage
 
 ```vue
 <script setup lang="ts">
@@ -29,12 +29,12 @@ const source =
 <template>
   <div class="demo-images">
     <section class="demo-item">
-      <h3 class="demo-item__title">基础图片</h3>
-      <UImage :src="source" alt="蓝色封面" fit="cover" :width="200" :height="120" lazy />
+      <h3 class="demo-item__title">Basic image</h3>
+      <UImage :src="source" alt="Blue cover" fit="cover" :width="200" :height="120" lazy />
     </section>
     <section class="demo-item">
-      <h3 class="demo-item__title">空值占位</h3>
-      <UImage :src="source" alt="蓝色封面" fit="contain" :width="200" :height="120" />
+      <h3 class="demo-item__title">Empty fallback</h3>
+      <UImage :src="source" alt="Blue cover" fit="contain" :width="200" :height="120" />
     </section>
   </div>
 </template>
@@ -62,48 +62,48 @@ const source =
 </style>
 ```
 
-## 示例
+## Examples
 
-- `BasicDemo.vue`：基础用法
-- `ErrorDemo.vue`：错误状态
-- `PreviewDemo.vue`：图片预览
+- `BasicDemo.en-US.vue`: Fit modes and lazy loading
+- `ErrorDemo.en-US.vue`: Placeholder and error fallback
+- `PreviewDemo.en-US.vue`: Image preview
 
 ## API
 
-### 属性
+### Props
 
-| 属性           | 类型               | 默认值    | 说明                                           |
-| -------------- | ------------------ | --------- | ---------------------------------------------- |
-| `src`          | `string`           | `—`       | 图片地址。                                     |
-| `alt?`         | `string`           | `—`       | 替代文本；为空时视为装饰图。                   |
-| `fit?`         | `ImageFit`         | `'cover'` | 填充方式。                                     |
-| `lazy?`        | `boolean`          | `false`   | 是否使用原生懒加载。                           |
-| `placeholder?` | `string`           | `—`       | 占位图地址。                                   |
-| `error?`       | `string`           | `—`       | 加载失败时展示的图片地址。                     |
-| `preview?`     | `boolean`          | `false`   | 是否可点击预览；点击只发出事件，不内置查看器。 |
-| `width?`       | `number \| string` | `—`       | 宽度。                                         |
-| `height?`      | `number \| string` | `—`       | 高度。                                         |
+| Prop           | Type               | Default   | Description                                                      |
+| -------------- | ------------------ | --------- | ---------------------------------------------------------------- |
+| `src`          | `string`           | `—`       | Image source.                                                    |
+| `alt?`         | `string`           | `—`       | Alternative text; empty means decorative.                        |
+| `fit?`         | `ImageFit`         | `'cover'` | Fit mode.                                                        |
+| `lazy?`        | `boolean`          | `false`   | Whether to use native lazy loading.                              |
+| `placeholder?` | `string`           | `—`       | Placeholder image source.                                        |
+| `error?`       | `string`           | `—`       | Fallback image source on error.                                  |
+| `preview?`     | `boolean`          | `false`   | Whether the image is clickable for preview; only emits an event. |
+| `width?`       | `number \| string` | `—`       | Width.                                                           |
+| `height?`      | `number \| string` | `—`       | Height.                                                          |
 
-### 事件
+### Events
 
-| 事件      | 参数             | 说明           |
-| --------- | ---------------- | -------------- |
-| `load`    | `[event: Event]` | 图片加载完成。 |
-| `error`   | `[event: Event]` | 图片加载失败。 |
-| `preview` | `[]`             | 请求预览。     |
+| Event     | Payload          | Description                        |
+| --------- | ---------------- | ---------------------------------- |
+| `load`    | `[event: Event]` | Emitted when the image loads.      |
+| `error`   | `[event: Event]` | Emitted when the image fails.      |
+| `preview` | `[]`             | Emitted when preview is requested. |
 
-### 插槽
+### Slots
 
-| 插槽          | 参数 | 说明             |
-| ------------- | ---- | ---------------- |
-| `placeholder` | —    | 自定义占位内容。 |
-| `error`       | —    | 自定义失败内容。 |
+| Slot          | Payload | Description           |
+| ------------- | ------- | --------------------- |
+| `placeholder` | —       | Custom placeholder.   |
+| `error`       | —       | Custom error content. |
 
-### 类型定义
+### Type definitions
 
 #### `ImageFit`
 
-图片填充方式。
+Image fit mode.
 
 ```ts
 'cover' | 'contain' | 'fill' | 'none';
