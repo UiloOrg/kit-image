@@ -9,6 +9,7 @@
 - 分类：数据展示
 - 起始版本：0.1.0
 - 仓库：[UiloOrg/kit-image](https://github.com/UiloOrg/kit-image)
+- 文档：[uilo.dev/zh-CN/components/image](https://uilo.dev/zh-CN/components/image)
 
 ## 安装
 
@@ -17,6 +18,14 @@ pnpm add @uilo/kit-image
 ```
 
 ## 使用
+
+```ts
+import { UImage } from '@uilo/kit-image';
+```
+
+## 示例
+
+### 基础用法
 
 ```vue
 <script setup lang="ts">
@@ -62,11 +71,89 @@ const source =
 </style>
 ```
 
-## 示例
+### 错误状态
 
-- `BasicDemo.vue`：基础用法
-- `ErrorDemo.vue`：错误状态
-- `PreviewDemo.vue`：图片预览
+```vue
+<script setup lang="ts">
+import { UImage } from '@uilo/kit-image';
+</script>
+
+<template>
+  <div class="demo-images">
+    <UImage src="/missing-image.png" alt="加载失败的封面" :width="200" :height="120" />
+    <UImage src="/missing-image.png" alt="加载失败的封面" :width="200" :height="120">
+      <template #error>图片不可用</template>
+    </UImage>
+  </div>
+</template>
+
+<style scoped>
+.demo-images {
+  display: flex;
+  gap: var(--uilo-space-3);
+}
+</style>
+```
+
+### 图片预览
+
+```vue
+<script setup lang="ts">
+import { ref } from 'vue';
+
+import { UImage } from '@uilo/kit-image';
+
+const source =
+  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='160'%3E%3Crect width='240' height='160' fill='%2322C55E'/%3E%3C/svg%3E";
+const count = ref(0);
+</script>
+
+<template>
+  <div class="demo-images">
+    <section class="demo-item">
+      <h3 class="demo-item__title">可预览图片</h3>
+      <UImage
+        :src="source"
+        alt="可预览封面"
+        :width="200"
+        :height="120"
+        preview
+        @preview="count += 1"
+      />
+      <p class="demo-count">预览事件：{{ count }}</p>
+    </section>
+  </div>
+</template>
+
+<style scoped>
+.demo-images {
+  display: flex;
+  flex-direction: column;
+  gap: var(--uilo-space-2);
+  align-items: flex-start;
+}
+
+.demo-count {
+  margin: 0;
+  font-size: var(--uilo-font-size-12);
+}
+
+.demo-item {
+  display: grid;
+  justify-items: start;
+  flex: 1 1 100%;
+  gap: var(--uilo-space-2);
+  min-width: 0;
+}
+
+.demo-item__title {
+  margin: 0;
+  color: var(--uilo-color-text-secondary);
+  font-size: var(--uilo-font-size-13);
+  font-weight: var(--uilo-font-weight-medium);
+}
+</style>
+```
 
 ## API
 
