@@ -15,7 +15,9 @@
   "events.preview": "Emitted when preview is requested.",
   "slots.placeholder": "Custom placeholder.",
   "slots.error": "Custom error content.",
-  "examples.BasicDemo": "Fit modes and lazy loading",
-  "examples.ErrorDemo": "Placeholder and error fallback",
-  "examples.PreviewDemo": "Image preview"
+  "examples.BasicDemo": "Basic usage",
+  "examples.FitDemo": "Fit modes",
+  "examples.PlaceholderDemo": "Placeholders",
+  "examples.ErrorDemo": "Error fallback",
+  "examples.PreviewDemo": "Click to preview"
 }

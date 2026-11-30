@@ -2,6 +2,7 @@ import { mount } from '@vue/test-utils';
 import { describe, expect, it } from 'vitest';
 
 import UImage from '../src/UImage.vue';
+import { resolveImageStatus } from '../src/image-status';
 
 const source =
   "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10'%3E%3Crect width='10' height='10' fill='%234F7CFF'/%3E%3C/svg%3E";
@@ -65,5 +66,18 @@ describe('UImage', () => {
   it('无替代文本时视为装饰图', () => {
     const wrapper = mount(UImage, { props: { src: source } });
     expect(wrapper.find('img').attributes('aria-hidden')).toBe('true');
+  });
+
+  it('解析已完成图片的最终状态', () => {
+    expect(resolveImageStatus(null)).toBeUndefined();
+    expect(resolveImageStatus({ complete: false, naturalWidth: 0 })).toBeUndefined();
+    expect(resolveImageStatus({ complete: true, naturalWidth: 320 })).toBe('loaded');
+    expect(resolveImageStatus({ complete: true, naturalWidth: 0 })).toBe('error');
+  });
+
+  it('无 src 时保持占位且不请求图片', () => {
+    const wrapper = mount(UImage, { props: { src: '', alt: '' } });
+    expect(wrapper.find('.u-image__placeholder').exists()).toBe(true);
+    expect(wrapper.find('img').attributes('src')).toBeUndefined();
   });
 });

@@ -2,11 +2,15 @@ import { createApp } from 'vue';
 
 import BasicDemo from '../../examples/BasicDemo.vue';
 import ErrorDemo from '../../examples/ErrorDemo.vue';
+import FitDemo from '../../examples/FitDemo.vue';
+import PlaceholderDemo from '../../examples/PlaceholderDemo.vue';
 import PreviewDemo from '../../examples/PreviewDemo.vue';
 
 createApp(BasicDemo).mount('#app');
 
 for (const [id, component] of [
+  ['fit', FitDemo],
+  ['placeholder', PlaceholderDemo],
   ['preview', PreviewDemo],
   ['error', ErrorDemo],
 ] as const) {

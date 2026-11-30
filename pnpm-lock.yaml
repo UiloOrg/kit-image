@@ -24,6 +24,9 @@ importers:
       '@uilo/cli-rules':
         specifier: ^0.1.0
         version: 0.1.0
+      '@uilo/kit-button':
+        specifier: ^0.1.1
+        version: 0.1.1(vue@3.5.13(typescript@5.9.3))
       '@uilo/lint-config':
         specifier: ^0.1.1
         version: 0.1.1(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(typescript@5.9.3)
@@ -1083,17 +1086,27 @@ packages:
     engines: {node: '>=24'}
     hasBin: true
 
+  '@uilo/kit-button@0.1.1':
+    resolution: {integrity: sha512-PFZSYAFfFDW8NhVo/XNXGKAUr0ul3W3syNoFxi4hBjFvV+WZD0ujF20Ol3wF0LqxAE8eoPaQu3CFWBNyDfvEhQ==}
+    engines: {node: '>=24'}
+    peerDependencies:
+      vue: ^3.5.0
+
   '@uilo/kit-config@0.1.1':
-    resolution: {integrity: sha512-rOQMqmJrxWyX2hjBNr0+fyuteVseE7wb1eKkHbupa/8N7TXzpHPV69G/Vhcssxfpz/ia8l/5VQT8hvdsZ0P6ig==}
+    resolution: {integrity: sha512-tCtDlXY4YZdIOwBw3wicXe+GcUPCHXKIik/N1iTg5dksJ3Y4oWzagRWuIlmFt24obJFD1eGVSfONdCnF3aRu7g==}
     engines: {node: '>=24'}
     peerDependencies:
       vue: ^3.5.0
 
   '@uilo/kit-overlay@0.1.1':
-    resolution: {integrity: sha512-hzTAqPuOpQlojgqTaEnjfnGS40bwqvjRLbtSuiwQInkLMyKA2Y/l4cpGWxT8gY936M0R/yU24Wj42P1Dfpq24w==}
+    resolution: {integrity: sha512-pcsbHmq6Cg4MybS1KUM/7cNzvFOh2AyF87Ducrw4Co2a6hR6HP0QHwO0HH9seF62Tf8wODY2zZQqyvSsrJWwWA==}
     engines: {node: '>=24'}
     peerDependencies:
       vue: ^3.5.0
+
+  '@uilo/kit-tokens@0.1.1':
+    resolution: {integrity: sha512-nCGFPQi4LnkDuoZAM0TKwcqalTlc5thdan8g0C6FMYWQP38OusKC2o6WH+ECqPr6M8UbvxCwWnC+oiLAX+xPKw==}
+    engines: {node: '>=24'}
 
   '@uilo/lint-config@0.1.1':
     resolution: {integrity: sha512-1BzISSolyMa3GMAL6cW+XbZRN1zYCUYkHzUAtKyyPPvE013nYlYiHxUd486UZFDgjP3hGS8XtQx8jlgP0JBuUQ==}
@@ -4486,14 +4499,22 @@ snapshots:
 
   '@uilo/cli-rules@0.1.0': {}
 
+  '@uilo/kit-button@0.1.1(vue@3.5.13(typescript@5.9.3))':
+    dependencies:
+      '@uilo/kit-config': 0.1.1(vue@3.5.13(typescript@5.9.3))
+      vue: 3.5.13(typescript@5.9.3)
+
   '@uilo/kit-config@0.1.1(vue@3.5.13(typescript@5.9.3))':
     dependencies:
       '@uilo/kit-overlay': 0.1.1(vue@3.5.13(typescript@5.9.3))
+      '@uilo/kit-tokens': 0.1.1
       vue: 3.5.13(typescript@5.9.3)
 
   '@uilo/kit-overlay@0.1.1(vue@3.5.13(typescript@5.9.3))':
     dependencies:
       vue: 3.5.13(typescript@5.9.3)
+
+  '@uilo/kit-tokens@0.1.1': {}
 
   '@uilo/lint-config@0.1.1(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(typescript@5.9.3)':
     dependencies:

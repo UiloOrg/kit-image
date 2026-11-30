@@ -72,7 +72,9 @@ export interface Slots {
 
 <script setup lang="ts">
 import { useUiloConfig } from '@uilo/kit-config';
-import { computed, ref, watch } from 'vue';
+import { computed, onMounted, ref, watch } from 'vue';
+
+import { resolveImageStatus } from './image-status';
 
 const props = withDefaults(defineProps<Props>(), {
   fit: 'cover',
@@ -85,6 +87,7 @@ defineSlots<Slots>();
 const config = useUiloConfig();
 const labels = computed(() => config.value.locale.image);
 const status = ref<'loading' | 'loaded' | 'error'>('loading');
+const imageElement = ref<HTMLImageElement | null>(null);
 
 watch(
   () => props.src,
@@ -98,23 +101,37 @@ const style = computed(() => ({
   height: typeof props.height === 'number' ? `${props.height}px` : props.height,
 }));
 
+const settle = (next: 'loaded' | 'error'): void => {
+  if (status.value === next) return;
+  status.value = next;
+  if (next === 'loaded') emit('load', new Event('load'));
+  else emit('error', new Event('error'));
+};
+
+onMounted(() => {
+  if (!props.src) return;
+  const initial = resolveImageStatus(imageElement.value);
+  if (initial) settle(initial);
+});
+
 const onLoad = (event: Event): void => {
+  if (status.value !== 'loaded') emit('load', event);
   status.value = 'loaded';
-  emit('load', event);
 };
 
 const onError = (event: Event): void => {
+  if (status.value !== 'error') emit('error', event);
   status.value = 'error';
-  emit('error', event);
 };
 </script>
 
 <template>
   <div class="u-image" :class="`u-image--fit-${fit}`" :style="style">
     <img
+      ref="imageElement"
       class="u-image__img"
-      :class="{ 'is-hidden': status === 'error' }"
-      :src="src"
+      :class="{ 'is-hidden': status !== 'loaded' }"
+      :src="src || undefined"
       :alt="alt"
       :loading="lazy ? 'lazy' : undefined"
       :aria-hidden="alt ? undefined : 'true'"
@@ -124,14 +141,14 @@ const onError = (event: Event): void => {
     <div
       v-if="status === 'loading'"
       class="u-image__placeholder"
-      :style="placeholder ? { backgroundImage: `url(${placeholder})` } : undefined"
+      :style="placeholder ? { backgroundImage: `url('${placeholder}')` } : undefined"
     >
       <slot name="placeholder" />
     </div>
     <div
       v-if="status === 'error'"
       class="u-image__error"
-      :style="error ? { backgroundImage: `url(${error})` } : undefined"
+      :style="error ? { backgroundImage: `url('${error}')` } : undefined"
     >
       <slot name="error">{{ alt }}</slot>
     </div>
