@@ -55,7 +55,15 @@ const blur = `data:image/svg+xml,${encodeURIComponent(
   <div class="demo-images">
     <section class="demo-item">
       <h3 class="demo-item__title">基础图片</h3>
-      <UImage :src="scene" alt="日落时分的山谷" fit="cover" :width="240" :height="150" />
+      <UImage
+        :src="scene"
+        alt="日落时分的山谷"
+        fit="cover"
+        :width="240"
+        :height="150"
+        decoding="async"
+        fetch-priority="high"
+      />
     </section>
     <section class="demo-item">
       <h3 class="demo-item__title">原生懒加载</h3>

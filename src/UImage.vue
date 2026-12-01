@@ -1,7 +1,20 @@
 <script lang="ts">
 /** 图片填充方式。
  * @en Image fit mode. */
-export type ImageFit = 'cover' | 'contain' | 'fill' | 'none';
+export type ImageFit = 'cover' | 'contain' | 'fill' | 'none' | 'scale-down';
+
+/** 原生 referrerpolicy 取值。
+ * @en Native referrerpolicy values. */
+export type ImageReferrerPolicy =
+  | 'no-referrer'
+  | 'no-referrer-when-downgrade'
+  | 'origin'
+  | 'origin-when-cross-origin'
+  | 'same-origin'
+  | 'strict-origin'
+  | 'strict-origin-when-cross-origin'
+  | 'unsafe-url'
+  | '';
 
 /** 图片组件属性。
  * @en Image props. */
@@ -9,6 +22,31 @@ export interface Props {
   /** 图片地址。
    * @en Image source. */
   src: string;
+  /** 响应式图片候选集。
+   * @en Responsive image candidate set. */
+  srcset?: string;
+  /** 响应式图片尺寸提示。
+   * @en Responsive image sizes hint. */
+  sizes?: string;
+  /** 原生 loading；优先于 lazy。
+   * @en Native loading; takes precedence over lazy. */
+  loading?: 'eager' | 'lazy';
+  /** 原生 decoding。
+   * @en Native decoding. */
+  decoding?: 'async' | 'sync' | 'auto';
+  /** 原生 fetchpriority。
+   * @en Native fetchpriority. */
+  fetchPriority?: 'high' | 'low' | 'auto';
+  /** 图片跨域策略。
+   * @en Image cross-origin setting. */
+  crossOrigin?: 'anonymous' | 'use-credentials' | '';
+  /** 原生 referrerpolicy。
+   * @en Native referrerpolicy. */
+  referrerPolicy?: ImageReferrerPolicy;
+  /** 是否允许拖拽图片。
+   * @default true
+   * @en Whether the image can be dragged. */
+  draggable?: boolean;
   /** 替代文本；为空时视为装饰图。
    * @en Alternative text; empty means decorative. */
   alt?: string;
@@ -80,6 +118,7 @@ const props = withDefaults(defineProps<Props>(), {
   fit: 'cover',
   lazy: false,
   preview: false,
+  draggable: true,
 });
 const emit = defineEmits<Emits>();
 defineSlots<Slots>();
@@ -132,8 +171,15 @@ const onError = (event: Event): void => {
       class="u-image__img"
       :class="{ 'is-hidden': status !== 'loaded' }"
       :src="src || undefined"
+      :srcset="srcset || undefined"
+      :sizes="sizes || undefined"
       :alt="alt"
-      :loading="lazy ? 'lazy' : undefined"
+      :loading="loading ?? (lazy ? 'lazy' : undefined)"
+      :decoding="decoding"
+      :fetchpriority="fetchPriority"
+      :crossorigin="crossOrigin"
+      :referrerpolicy="referrerPolicy"
+      :draggable="draggable"
       :aria-hidden="alt ? undefined : 'true'"
       @load="onLoad"
       @error="onError"
@@ -191,6 +237,10 @@ const onError = (event: Event): void => {
 
 .u-image--fit-none .u-image__img {
   object-fit: none;
+}
+
+.u-image--fit-scale-down .u-image__img {
+  object-fit: scale-down;
 }
 
 .u-image__img.is-hidden {

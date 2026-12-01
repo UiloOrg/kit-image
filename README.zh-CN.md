@@ -4,7 +4,7 @@
 
 > 自动生成，请修改组件 `<script>` 块的 TSDoc、`src/i18n/*.json` 文案或 `package.json` 的 `uilo` 后运行 `pnpm docs:gen`。
 
-带占位与失败回退的图片组件，支持填充方式、原生懒加载与点击预览事件（不内置查看器）。
+带占位与失败回退的图片组件，支持填充方式、原生懒加载、原生图片属性与点击预览事件（不内置查看器）。
 
 - 分类：数据展示
 - 起始版本：0.1.0
@@ -85,7 +85,15 @@ const blur = `data:image/svg+xml,${encodeURIComponent(
   <div class="demo-images">
     <section class="demo-item">
       <h3 class="demo-item__title">基础图片</h3>
-      <UImage :src="scene" alt="日落时分的山谷" fit="cover" :width="240" :height="150" />
+      <UImage
+        :src="scene"
+        alt="日落时分的山谷"
+        fit="cover"
+        :width="240"
+        :height="150"
+        decoding="async"
+        fetch-priority="high"
+      />
     </section>
     <section class="demo-item">
       <h3 class="demo-item__title">原生懒加载</h3>
@@ -166,6 +174,10 @@ const art = `data:image/svg+xml,${encodeURIComponent(
     <section class="demo-item">
       <h3 class="demo-item__title">none 原始尺寸</h3>
       <UImage :src="art" alt="蓝色框线的山谷" fit="none" :width="148" :height="96" />
+    </section>
+    <section class="demo-item">
+      <h3 class="demo-item__title">scale-down 按需缩小</h3>
+      <UImage :src="art" alt="蓝色框线的山谷" fit="scale-down" :width="148" :height="96" />
     </section>
   </div>
 </template>
@@ -525,17 +537,25 @@ const previews = ref(0);
 
 ### 属性
 
-| 属性           | 类型               | 默认值    | 说明                                           |
-| -------------- | ------------------ | --------- | ---------------------------------------------- |
-| `src`          | `string`           | `—`       | 图片地址。                                     |
-| `alt?`         | `string`           | `—`       | 替代文本；为空时视为装饰图。                   |
-| `fit?`         | `ImageFit`         | `'cover'` | 填充方式。                                     |
-| `lazy?`        | `boolean`          | `false`   | 是否使用原生懒加载。                           |
-| `placeholder?` | `string`           | `—`       | 占位图地址。                                   |
-| `error?`       | `string`           | `—`       | 加载失败时展示的图片地址。                     |
-| `preview?`     | `boolean`          | `false`   | 是否可点击预览；点击只发出事件，不内置查看器。 |
-| `width?`       | `number \| string` | `—`       | 宽度。                                         |
-| `height?`      | `number \| string` | `—`       | 高度。                                         |
+| 属性              | 类型                                     | 默认值    | 说明                                           |
+| ----------------- | ---------------------------------------- | --------- | ---------------------------------------------- |
+| `src`             | `string`                                 | `—`       | 图片地址。                                     |
+| `srcset?`         | `string`                                 | `—`       | 响应式图片候选集。                             |
+| `sizes?`          | `string`                                 | `—`       | 响应式图片尺寸提示。                           |
+| `loading?`        | `'eager' \| 'lazy'`                      | `—`       | 原生 loading；优先于 lazy。                    |
+| `decoding?`       | `'async' \| 'sync' \| 'auto'`            | `—`       | 原生 decoding。                                |
+| `fetchPriority?`  | `'high' \| 'low' \| 'auto'`              | `—`       | 原生 fetchpriority。                           |
+| `crossOrigin?`    | `'anonymous' \| 'use-credentials' \| ''` | `—`       | 图片跨域策略。                                 |
+| `referrerPolicy?` | `ImageReferrerPolicy`                    | `—`       | 原生 referrerpolicy。                          |
+| `draggable?`      | `boolean`                                | `true`    | 是否允许拖拽图片。                             |
+| `alt?`            | `string`                                 | `—`       | 替代文本；为空时视为装饰图。                   |
+| `fit?`            | `ImageFit`                               | `'cover'` | 填充方式。                                     |
+| `lazy?`           | `boolean`                                | `false`   | 是否使用原生懒加载。                           |
+| `placeholder?`    | `string`                                 | `—`       | 占位图地址。                                   |
+| `error?`          | `string`                                 | `—`       | 加载失败时展示的图片地址。                     |
+| `preview?`        | `boolean`                                | `false`   | 是否可点击预览；点击只发出事件，不内置查看器。 |
+| `width?`          | `number \| string`                       | `—`       | 宽度。                                         |
+| `height?`         | `number \| string`                       | `—`       | 高度。                                         |
 
 ### 事件
 
@@ -554,10 +574,26 @@ const previews = ref(0);
 
 ### 类型定义
 
+#### `ImageReferrerPolicy`
+
+原生 referrerpolicy 取值。
+
+```ts
+| 'no-referrer'
+  | 'no-referrer-when-downgrade'
+  | 'origin'
+  | 'origin-when-cross-origin'
+  | 'same-origin'
+  | 'strict-origin'
+  | 'strict-origin-when-cross-origin'
+  | 'unsafe-url'
+  | ''
+```
+
 #### `ImageFit`
 
 图片填充方式。
 
 ```ts
-'cover' | 'contain' | 'fill' | 'none';
+'cover' | 'contain' | 'fill' | 'none' | 'scale-down';
 ```

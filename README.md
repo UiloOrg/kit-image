@@ -4,7 +4,7 @@ English | [简体中文](https://github.com/UiloOrg/kit-image/blob/main/README.z
 
 > Auto-generated. Edit TSDoc in the component `<script>` block, copy in `src/i18n/*.json`, or `uilo` in `package.json`, then run `pnpm docs:gen`.
 
-Image with placeholder and error fallback, fit modes, native lazy loading and a preview event (no built-in viewer).
+Image with placeholder and error fallback, fit modes, native lazy loading, native image attributes and a preview event (no built-in viewer).
 
 - Category：Data Display
 - Since：0.1.0
@@ -85,7 +85,15 @@ const blur = `data:image/svg+xml,${encodeURIComponent(
   <div class="demo-images">
     <section class="demo-item">
       <h3 class="demo-item__title">Basic image</h3>
-      <UImage :src="scene" alt="Valley at sunset" fit="cover" :width="240" :height="150" />
+      <UImage
+        :src="scene"
+        alt="Valley at sunset"
+        fit="cover"
+        :width="240"
+        :height="150"
+        decoding="async"
+        fetch-priority="high"
+      />
     </section>
     <section class="demo-item">
       <h3 class="demo-item__title">Native lazy loading</h3>
@@ -166,6 +174,10 @@ const art = `data:image/svg+xml,${encodeURIComponent(
     <section class="demo-item">
       <h3 class="demo-item__title">none keeps the original size</h3>
       <UImage :src="art" alt="Blue framed valley" fit="none" :width="148" :height="96" />
+    </section>
+    <section class="demo-item">
+      <h3 class="demo-item__title">scale-down shrinks only when needed</h3>
+      <UImage :src="art" alt="Blue framed valley" fit="scale-down" :width="148" :height="96" />
     </section>
   </div>
 </template>
@@ -525,17 +537,25 @@ const previews = ref(0);
 
 ### Props
 
-| Prop           | Type               | Default   | Description                                                      |
-| -------------- | ------------------ | --------- | ---------------------------------------------------------------- |
-| `src`          | `string`           | `—`       | Image source.                                                    |
-| `alt?`         | `string`           | `—`       | Alternative text; empty means decorative.                        |
-| `fit?`         | `ImageFit`         | `'cover'` | Fit mode.                                                        |
-| `lazy?`        | `boolean`          | `false`   | Whether to use native lazy loading.                              |
-| `placeholder?` | `string`           | `—`       | Placeholder image source.                                        |
-| `error?`       | `string`           | `—`       | Fallback image source on error.                                  |
-| `preview?`     | `boolean`          | `false`   | Whether the image is clickable for preview; only emits an event. |
-| `width?`       | `number \| string` | `—`       | Width.                                                           |
-| `height?`      | `number \| string` | `—`       | Height.                                                          |
+| Prop              | Type                                     | Default   | Description                                                      |
+| ----------------- | ---------------------------------------- | --------- | ---------------------------------------------------------------- |
+| `src`             | `string`                                 | `—`       | Image source.                                                    |
+| `srcset?`         | `string`                                 | `—`       | Responsive image candidate set.                                  |
+| `sizes?`          | `string`                                 | `—`       | Responsive image sizes hint.                                     |
+| `loading?`        | `'eager' \| 'lazy'`                      | `—`       | Native loading; takes precedence over lazy.                      |
+| `decoding?`       | `'async' \| 'sync' \| 'auto'`            | `—`       | Native decoding.                                                 |
+| `fetchPriority?`  | `'high' \| 'low' \| 'auto'`              | `—`       | Native fetchpriority.                                            |
+| `crossOrigin?`    | `'anonymous' \| 'use-credentials' \| ''` | `—`       | Image cross-origin setting.                                      |
+| `referrerPolicy?` | `ImageReferrerPolicy`                    | `—`       | Native referrerpolicy.                                           |
+| `draggable?`      | `boolean`                                | `true`    | Whether the image can be dragged.                                |
+| `alt?`            | `string`                                 | `—`       | Alternative text; empty means decorative.                        |
+| `fit?`            | `ImageFit`                               | `'cover'` | Fit mode: cover, contain, fill, none or scale-down.              |
+| `lazy?`           | `boolean`                                | `false`   | Whether to use native lazy loading.                              |
+| `placeholder?`    | `string`                                 | `—`       | Placeholder image source.                                        |
+| `error?`          | `string`                                 | `—`       | Fallback image source on error.                                  |
+| `preview?`        | `boolean`                                | `false`   | Whether the image is clickable for preview; only emits an event. |
+| `width?`          | `number \| string`                       | `—`       | Width.                                                           |
+| `height?`         | `number \| string`                       | `—`       | Height.                                                          |
 
 ### Events
 
@@ -554,10 +574,26 @@ const previews = ref(0);
 
 ### Type definitions
 
+#### `ImageReferrerPolicy`
+
+Native referrerpolicy values.
+
+```ts
+| 'no-referrer'
+  | 'no-referrer-when-downgrade'
+  | 'origin'
+  | 'origin-when-cross-origin'
+  | 'same-origin'
+  | 'strict-origin'
+  | 'strict-origin-when-cross-origin'
+  | 'unsafe-url'
+  | ''
+```
+
 #### `ImageFit`
 
 Image fit mode.
 
 ```ts
-'cover' | 'contain' | 'fill' | 'none';
+'cover' | 'contain' | 'fill' | 'none' | 'scale-down';
 ```

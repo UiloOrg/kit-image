@@ -36,6 +36,10 @@ const art = `data:image/svg+xml,${encodeURIComponent(
       <h3 class="demo-item__title">none 原始尺寸</h3>
       <UImage :src="art" alt="蓝色框线的山谷" fit="none" :width="148" :height="96" />
     </section>
+    <section class="demo-item">
+      <h3 class="demo-item__title">scale-down 按需缩小</h3>
+      <UImage :src="art" alt="蓝色框线的山谷" fit="scale-down" :width="148" :height="96" />
+    </section>
   </div>
 </template>
 

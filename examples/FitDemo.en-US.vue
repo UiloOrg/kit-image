@@ -36,6 +36,10 @@ const art = `data:image/svg+xml,${encodeURIComponent(
       <h3 class="demo-item__title">none keeps the original size</h3>
       <UImage :src="art" alt="Blue framed valley" fit="none" :width="148" :height="96" />
     </section>
+    <section class="demo-item">
+      <h3 class="demo-item__title">scale-down shrinks only when needed</h3>
+      <UImage :src="art" alt="Blue framed valley" fit="scale-down" :width="148" :height="96" />
+    </section>
   </div>
 </template>
 

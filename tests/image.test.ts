@@ -30,6 +30,37 @@ describe('UImage', () => {
     expect(wrapper.find('img').attributes('loading')).toBe('lazy');
   });
 
+  it('原生 loading 优先于 lazy，并透传图片属性', () => {
+    const wrapper = mount(UImage, {
+      props: {
+        src: source,
+        srcset: `${source} 1x`,
+        sizes: '120px',
+        lazy: true,
+        loading: 'eager',
+        decoding: 'async',
+        fetchPriority: 'high',
+        crossOrigin: 'anonymous',
+        referrerPolicy: 'no-referrer',
+        draggable: false,
+      },
+    });
+    const img = wrapper.find('img');
+    expect(img.attributes('loading')).toBe('eager');
+    expect(img.attributes('srcset')).toBe(`${source} 1x`);
+    expect(img.attributes('sizes')).toBe('120px');
+    expect(img.attributes('decoding')).toBe('async');
+    expect(img.attributes('fetchpriority')).toBe('high');
+    expect(img.attributes('crossorigin')).toBe('anonymous');
+    expect(img.attributes('referrerpolicy')).toBe('no-referrer');
+    expect(img.attributes('draggable')).toBe('false');
+  });
+
+  it('支持 scale-down 填充', () => {
+    const wrapper = mount(UImage, { props: { src: source, fit: 'scale-down' } });
+    expect(wrapper.find('.u-image').classes()).toContain('u-image--fit-scale-down');
+  });
+
   it('加载完成后移除占位并发出事件', async () => {
     const wrapper = mount(UImage, { props: { src: source } });
     expect(wrapper.find('.u-image__placeholder').exists()).toBe(true);
