@@ -109,18 +109,19 @@ export interface Slots {
 </script>
 
 <script setup lang="ts">
-import { useUiloConfig } from '@uilo/kit-config';
+import { useUiloConfig, useComponentProps } from '@uilo/kit-config';
 import { computed, onMounted, ref, watch } from 'vue';
 
 import { resolveImageStatus } from './image-status';
 
-const props = withDefaults(defineProps<Props>(), {
+const rawProps = withDefaults(defineProps<Props>(), {
   fit: 'cover',
   lazy: false,
   preview: false,
   draggable: true,
 });
 const emit = defineEmits<Emits>();
+const props = useComponentProps('UImage', rawProps);
 defineSlots<Slots>();
 
 const config = useUiloConfig();

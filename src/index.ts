@@ -1,3 +1,5 @@
+import './components-default';
+
 export { default as UImage } from './UImage.vue';
 export type {
   Emits as ImageEmits,
