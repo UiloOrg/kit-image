@@ -19,7 +19,7 @@ const src =
   align-items: center;
   justify-content: center;
   gap: var(--uilo-space-2);
-  width: 180px;
+  width: calc(180 * var(--uilo-unit));
   padding: var(--uilo-space-3);
   border-radius: var(--uilo-radius-lg);
   background: var(--uilo-color-bg-surface);
@@ -39,7 +39,7 @@ const src =
 .block {
   position: relative;
   width: 100%;
-  height: 64px;
+  height: calc(64 * var(--uilo-unit));
 }
 
 .media {
@@ -58,7 +58,7 @@ const src =
   display: flex;
   align-items: center;
   justify-content: center;
-  height: 28px;
+  height: var(--uilo-size-28);
   border-radius: var(--uilo-radius-sm);
   background: var(--uilo-color-brand-100);
   color: var(--uilo-color-brand-700);
