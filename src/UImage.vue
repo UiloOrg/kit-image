@@ -277,7 +277,7 @@ const onError = (event: Event): void => {
 }
 
 .u-image__preview:focus-visible {
-  outline: var(--uilo-focus-ring-width) solid var(--uilo-color-action-primary);
+  outline: var(--uilo-focus-ring-width) solid var(--uilo-color-focus-ring);
   outline-offset: calc(-1 * var(--uilo-focus-ring-offset));
 }
 </style>
