@@ -137,8 +137,9 @@ watch(
 );
 
 const style = computed(() => ({
-  width: typeof props.width === 'number' ? `${props.width}px` : props.width,
-  height: typeof props.height === 'number' ? `${props.height}px` : props.height,
+  width: typeof props.width === 'number' ? `calc(${props.width} * var(--uilo-unit))` : props.width,
+  height:
+    typeof props.height === 'number' ? `calc(${props.height} * var(--uilo-unit))` : props.height,
 }));
 
 const settle = (next: 'loaded' | 'error'): void => {
@@ -276,7 +277,7 @@ const onError = (event: Event): void => {
 }
 
 .u-image__preview:focus-visible {
-  outline: 2px solid var(--uilo-color-action-primary);
-  outline-offset: -2px;
+  outline: var(--uilo-focus-ring-width) solid var(--uilo-color-action-primary);
+  outline-offset: calc(-1 * var(--uilo-focus-ring-offset));
 }
 </style>

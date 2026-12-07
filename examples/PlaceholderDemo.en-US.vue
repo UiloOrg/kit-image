@@ -113,8 +113,8 @@ onBeforeUnmount(() => {
 }
 
 .demo-skeleton {
-  width: 32px;
-  height: 32px;
+  width: var(--uilo-size-32);
+  height: var(--uilo-size-32);
   background: var(--uilo-color-action-subtle);
   border-radius: var(--uilo-radius-full);
   animation: demo-pulse 1.2s ease-in-out infinite;

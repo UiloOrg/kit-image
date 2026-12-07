@@ -21,8 +21,12 @@ describe('UImage', () => {
       props: { src: source, fit: 'contain', width: 120, height: 80 },
     });
     expect(wrapper.find('.u-image').classes()).toContain('u-image--fit-contain');
-    expect(wrapper.find('.u-image').attributes('style')).toContain('width: 120px');
-    expect(wrapper.find('.u-image').attributes('style')).toContain('height: 80px');
+    expect(wrapper.find('.u-image').attributes('style')).toContain(
+      'width: calc(120 * var(--uilo-unit))',
+    );
+    expect(wrapper.find('.u-image').attributes('style')).toContain(
+      'height: calc(80 * var(--uilo-unit))',
+    );
   });
 
   it('懒加载写入 loading 属性', () => {
