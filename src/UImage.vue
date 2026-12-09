@@ -110,6 +110,7 @@ export interface Slots {
 
 <script setup lang="ts">
 import { useUiloConfig, useComponentProps } from '@uilo/kit-config';
+import { px } from '@uilo/kit-unit';
 import { computed, onMounted, ref, watch } from 'vue';
 
 import { resolveImageStatus } from './image-status';
@@ -137,9 +138,8 @@ watch(
 );
 
 const style = computed(() => ({
-  width: typeof props.width === 'number' ? `calc(${props.width} * var(--uilo-unit))` : props.width,
-  height:
-    typeof props.height === 'number' ? `calc(${props.height} * var(--uilo-unit))` : props.height,
+  width: typeof props.width === 'number' ? px(props.width) : props.width,
+  height: typeof props.height === 'number' ? px(props.height) : props.height,
 }));
 
 const settle = (next: 'loaded' | 'error'): void => {
@@ -274,10 +274,5 @@ const onError = (event: Event): void => {
   cursor: zoom-in;
   background: transparent;
   border: 0;
-}
-
-.u-image__preview:focus-visible {
-  outline: var(--uilo-focus-ring-width) solid var(--uilo-color-focus-ring);
-  outline-offset: calc(-1 * var(--uilo-focus-ring-offset));
 }
 </style>

@@ -1,3 +1,10 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/uilo-kit-lockup-dark.svg" />
+    <img src="./assets/uilo-kit-lockup.svg" alt="Uilo Kit" width="168" />
+  </picture>
+</p>
+
 # UImage Image
 
 English | [简体中文](https://github.com/UiloOrg/kit-image/blob/main/README.zh-CN.md)
@@ -324,8 +331,8 @@ onBeforeUnmount(() => {
 }
 
 .demo-skeleton {
-  width: 32px;
-  height: 32px;
+  width: var(--uilo-size-32);
+  height: var(--uilo-size-32);
   background: var(--uilo-color-action-subtle);
   border-radius: var(--uilo-radius-full);
   animation: demo-pulse 1.2s ease-in-out infinite;
@@ -452,8 +459,8 @@ const errors = ref(0);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 18px;
-  height: 18px;
+  width: var(--uilo-size-18);
+  height: var(--uilo-size-18);
   color: var(--uilo-color-action-primary-fg);
   font-size: var(--uilo-font-size-12);
   font-weight: var(--uilo-font-weight-semibold);
