@@ -16,7 +16,7 @@
 - 分类：数据展示
 - 起始版本：0.1.0
 - 仓库：[UiloOrg/kit-image](https://github.com/UiloOrg/kit-image)
-- 文档：[uilo.dev/zh-CN/components/image](https://uilo.dev/zh-CN/components/image)
+- 文档：[uiloorg.github.io/kit/zh-CN/components/image](https://uiloorg.github.io/kit/zh-CN/components/image)
 
 ## 安装
 
