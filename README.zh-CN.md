@@ -13,7 +13,7 @@
 
 带占位与失败回退的图片组件，支持填充方式、原生懒加载、原生图片属性与点击预览事件（不内置查看器）。
 
-- 分类：数据展示
+- 分类：数据
 - 起始版本：0.1.0
 - 仓库：[UiloOrg/kit-image](https://github.com/UiloOrg/kit-image)
 - 文档：[uiloorg.github.io/kit/zh-CN/components/image](https://uiloorg.github.io/kit/zh-CN/components/image)
