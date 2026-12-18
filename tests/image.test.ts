@@ -1,7 +1,8 @@
 import { mount } from '@vue/test-utils';
+import { nextTick } from 'vue';
 import { describe, expect, it } from 'vitest';
 
-import UImage from '../src/UImage.vue';
+import { UImage } from '../src';
 import { resolveImageStatus } from '../src/image-status';
 
 const source =
@@ -114,5 +115,54 @@ describe('UImage', () => {
     const wrapper = mount(UImage, { props: { src: '', alt: '' } });
     expect(wrapper.find('.u-image__placeholder').exists()).toBe(true);
     expect(wrapper.find('img').attributes('src')).toBeUndefined();
+  });
+
+  it('更改 src 后回到加载占位状态', async () => {
+    const wrapper = mount(UImage, { props: { src: source, alt: '封面' } });
+    await wrapper.find('img').trigger('load');
+    expect(wrapper.find('.u-image__placeholder').exists()).toBe(false);
+    await wrapper.setProps({ src: '/next.png' });
+    await nextTick();
+    expect(wrapper.find('.u-image__placeholder').exists()).toBe(true);
+    expect(wrapper.find('img').classes()).toContain('is-hidden');
+    wrapper.unmount();
+  });
+
+  it('挂载时图片已失败则直接进入错误态', async () => {
+    const completeDescriptor = Object.getOwnPropertyDescriptor(
+      HTMLImageElement.prototype,
+      'complete',
+    );
+    const widthDescriptor = Object.getOwnPropertyDescriptor(
+      HTMLImageElement.prototype,
+      'naturalWidth',
+    );
+    Object.defineProperty(HTMLImageElement.prototype, 'complete', {
+      configurable: true,
+      get: () => true,
+    });
+    Object.defineProperty(HTMLImageElement.prototype, 'naturalWidth', {
+      configurable: true,
+      get: () => 0,
+    });
+    try {
+      const wrapper = mount(UImage, { props: { src: '/cached-missing.png', alt: '失败' } });
+      await nextTick();
+      expect(wrapper.find('.u-image__error').exists()).toBe(true);
+      expect(wrapper.emitted('error')).toHaveLength(1);
+      expect(wrapper.emitted('error')?.[0]?.[0]).toBeInstanceOf(Event);
+      wrapper.unmount();
+    } finally {
+      if (completeDescriptor) {
+        Object.defineProperty(HTMLImageElement.prototype, 'complete', completeDescriptor);
+      } else {
+        Reflect.deleteProperty(HTMLImageElement.prototype, 'complete');
+      }
+      if (widthDescriptor) {
+        Object.defineProperty(HTMLImageElement.prototype, 'naturalWidth', widthDescriptor);
+      } else {
+        Reflect.deleteProperty(HTMLImageElement.prototype, 'naturalWidth');
+      }
+    }
   });
 });
