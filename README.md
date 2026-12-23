@@ -9,8 +9,6 @@
 
 English | [简体中文](https://github.com/UiloOrg/kit-image/blob/main/README.zh-CN.md)
 
-> Auto-generated. Edit TSDoc in the component `<script>` block, copy in `src/i18n/*.json`, or `uilo` in `package.json`, then run `pnpm docs:gen`.
-
 Image with placeholder and error fallback, fit modes, native lazy loading, native image attributes and a preview event (no built-in viewer).
 
 - Category: Data

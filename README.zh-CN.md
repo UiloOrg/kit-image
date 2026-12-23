@@ -9,8 +9,6 @@
 
 [English](https://github.com/UiloOrg/kit-image/blob/main/README.md) | 简体中文
 
-> 自动生成，请修改组件 `<script>` 块的 TSDoc、`src/i18n/*.json` 文案或 `package.json` 的 `uilo` 后运行 `pnpm docs:gen`。
-
 带占位与失败回退的图片组件，支持填充方式、原生懒加载、原生图片属性与点击预览事件（不内置查看器）。
 
 - 分类：数据
