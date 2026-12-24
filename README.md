@@ -12,7 +12,6 @@ English | [简体中文](https://github.com/UiloOrg/kit-image/blob/main/README.z
 Image with placeholder and error fallback, fit modes, native lazy loading, native image attributes and a preview event (no built-in viewer).
 
 - Category: Data
-- Since: 0.1.0
 - Repository: [UiloOrg/kit-image](https://github.com/UiloOrg/kit-image)
 - Documentation: [uiloorg.github.io/kit/components/image](https://uiloorg.github.io/kit/components/image)
 
