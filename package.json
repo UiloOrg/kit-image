@@ -1,7 +1,7 @@
 {
   "name": "@uilo/kit-image",
   "version": "1.0.0",
-  "description": "Uilo 前端数据 UImage 图片",
+  "description": "UImage image component for Uilo data display",
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
